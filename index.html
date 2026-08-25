@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Modern, secure, and responsive Login & Registration portal." />
+  <title>Welcome Back | Modern Authentication</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-3" aria-hidden="true"></div>
+
+  <!-- Header controls (Theme Toggle) -->
+  <header class="app-header">
+    <div class="brand-logo">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+      </svg>
+      <span class="brand-name">Login Page</span>
+    </div>
+
+    <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle color theme" title="Switch Theme">
+      <!-- Sun icon for dark mode (click to switch to light) -->
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <!-- Moon icon for light mode (click to switch to dark) -->
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Container -->
+  <main class="auth-wrapper">
+    <div class="auth-card" id="authCard">
+
+      <!-- Navigation Tabs (Sign In / Sign Up) -->
+      <div class="tab-container" role="tablist" aria-label="Authentication Options">
+        <button class="tab-btn active" id="tabSignIn" role="tab" aria-selected="true" aria-controls="signInFormPanel" type="button">
+          Sign In
+        </button>
+        <button class="tab-btn" id="tabSignUp" role="tab" aria-selected="false" aria-controls="signUpFormPanel" type="button">
+          Sign Up
+        </button>
+        <div class="tab-indicator" id="tabIndicator"></div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- SIGN IN PANEL -->
+      <!-- ============================================ -->
+      <div class="form-panel active" id="signInFormPanel" role="tabpanel" aria-labelledby="tabSignIn">
+        <div class="card-header">
+          <h1 class="card-title">Welcome back</h1>
+          <p class="card-subtitle">Please enter your credentials to access your account.</p>
+        </div>
+
+
+
+        <!-- Form -->
+        <form id="signInForm" novalidate autocomplete="on">
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="signInEmail" class="form-label">Email Address</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <input
+                type="email"
+                id="signInEmail"
+                name="email"
+                class="form-input"
+                placeholder="name@example.com"
+                autocomplete="username"
+                inputmode="email"
+                enterkeyhint="next"
+                required
+              />
+            </div>
+            <span class="error-msg" id="signInEmailError" aria-live="polite"></span>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="signInPassword" class="form-label">Password</label>
+              <button type="button" id="forgotPasswordBtn" class="link-btn">Forgot password?</button>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input
+                type="password"
+                id="signInPassword"
+                name="password"
+                class="form-input"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                enterkeyhint="done"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                id="toggleSignInPassword"
+                aria-label="Toggle password visibility"
+                aria-pressed="false"
+              >
+                <!-- Eye Open -->
+                <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <!-- Eye Closed -->
+                <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <span class="error-msg" id="signInPasswordError" aria-live="polite"></span>
+          </div>
+
+          <!-- Options Row (Remember Me) -->
+          <div class="form-options">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="rememberMe" name="remember" />
+              <span class="checkbox-box">
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="checkbox-label">Remember me on this device</span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-btn" id="signInSubmitBtn">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div class="card-footer">
+          <p>Don't have an account? <button type="button" class="link-btn inline-btn" id="switchToSignUp">Sign up for free</button></p>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- SIGN UP PANEL -->
+      <!-- ============================================ -->
+      <div class="form-panel" id="signUpFormPanel" role="tabpanel" aria-labelledby="tabSignUp" hidden>
+        <div class="card-header">
+          <h1 class="card-title">Create an account</h1>
+          <p class="card-subtitle">Start your 14-day free trial. No credit card required.</p>
+        </div>
+
+        <form id="signUpForm" novalidate autocomplete="on">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="signUpName" class="form-label">Full Name</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input
+                type="text"
+                id="signUpName"
+                name="name"
+                class="form-input"
+                placeholder="Jane Doe"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+              />
+            </div>
+            <span class="error-msg" id="signUpNameError" aria-live="polite"></span>
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="signUpEmail" class="form-label">Email Address</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <input
+                type="email"
+                id="signUpEmail"
+                name="email"
+                class="form-input"
+                placeholder="jane@example.com"
+                autocomplete="username"
+                inputmode="email"
+                enterkeyhint="next"
+                required
+              />
+            </div>
+            <span class="error-msg" id="signUpEmailError" aria-live="polite"></span>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="signUpPassword" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input
+                type="password"
+                id="signUpPassword"
+                name="new-password"
+                class="form-input"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+                enterkeyhint="done"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                id="toggleSignUpPassword"
+                aria-label="Toggle password visibility"
+                aria-pressed="false"
+              >
+                <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <!-- Password Strength Meter -->
+            <div class="strength-meter" id="strengthMeter">
+              <div class="strength-bar-bg">
+                <div class="strength-bar-fill" id="strengthFill"></div>
+              </div>
+              <span class="strength-label" id="strengthLabel">Password strength</span>
+            </div>
+            <span class="error-msg" id="signUpPasswordError" aria-live="polite"></span>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <div class="form-options">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="agreeTerms" name="terms" required />
+              <span class="checkbox-box">
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="checkbox-label">I agree to the <a href="#terms" class="legal-link">Terms of Service</a> & <a href="#privacy" class="legal-link">Privacy Policy</a></span>
+            </label>
+            <span class="error-msg" id="termsError" aria-live="polite"></span>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-btn" id="signUpSubmitBtn">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div class="card-footer">
+          <p>Already have an account? <button type="button" class="link-btn inline-btn" id="switchToSignIn">Sign In</button></p>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- CONGRATULATIONS PANEL -->
+      <!-- ============================================ -->
+      <div class="form-panel congratulations-panel" id="congratulationsPanel" role="tabpanel" hidden>
+        <!-- Ambient celebratory confetti container -->
+        <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+
+        <div class="congrats-icon-wrapper">
+          <div class="congrats-pulse-ring"></div>
+          <div class="congrats-icon-box">
+            <svg class="congrats-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card-header congrats-header">
+          <span class="congrats-badge">Authentication Successful</span>
+          <h1 class="card-title congrats-title" id="congratsTitle">Congratulations!</h1>
+          <p class="card-subtitle congrats-subtitle" id="congratsSubtitle">You have successfully logged in to your account.</p>
+        </div>
+
+        <!-- User Summary Profile Card -->
+        <div class="user-summary-card">
+          <div class="user-avatar" id="congratsAvatar">U</div>
+          <div class="user-info">
+            <span class="user-display-name" id="congratsUserName">User</span>
+            <span class="user-email-display" id="congratsUserEmail">user@example.com</span>
+          </div>
+          <span class="status-pill"><span class="status-dot"></span> Active</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="congrats-actions">
+          <button type="button" class="submit-btn" id="congratsDashboardBtn">
+            <span class="btn-text">Proceed to Dashboard</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <button type="button" class="btn-secondary" id="congratsLogoutBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-secondary-icon">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Log Out / Back to Login</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ============================================ -->
+  <!-- FORGOT PASSWORD MODAL DIALOG -->
+  <!-- ============================================ -->
+  <dialog class="modal-dialog" id="forgotModal">
+    <div class="modal-content">
+      <button type="button" class="modal-close-btn" id="closeForgotModal" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-icon-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+
+      <h2 class="modal-title">Reset your password</h2>
+      <p class="modal-subtitle">Enter your verified email address and we will send a password reset link to your inbox.</p>
+
+      <form id="forgotForm" novalidate>
+        <div class="form-group">
+          <label for="forgotEmail" class="form-label">Email Address</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <input
+              type="email"
+              id="forgotEmail"
+              class="form-input"
+              placeholder="name@example.com"
+              inputmode="email"
+              required
+            />
+          </div>
+          <span class="error-msg" id="forgotEmailError" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="submit-btn" id="forgotSubmitBtn">
+          <span class="btn-text">Send Reset Instructions</span>
+          <span class="btn-loader" aria-hidden="true"></span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ============================================ -->
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <!-- ============================================ -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
+
